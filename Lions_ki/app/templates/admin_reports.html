@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}{{ ORG_NAME }} - Admin reports{% endblock %}
+{% block content %}
+<section class="admin-toolbar">
+    <h1>📊 Reports & Analytics</h1>
+    <div class="toolbar-actions">
+        <a class="btn-secondary" href="/admin/orders">← Back to orders</a>
+        <a class="btn-secondary" href="/admin/orders.csv">📥 Export CSV</a>
+        <form method="POST" action="/admin/logout" class="inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit" class="btn-secondary">Log out</button>
+        </form>
+    </div>
+</section>
+
+<!-- KPI Overview Cards -->
+<section class="cards-grid">
+    <div class="kpi-card">
+        <div class="kpi-label">📦 Total Orders</div>
+        <div class="kpi-value">{{ total }}</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">🎁 Total Items</div>
+        <div class="kpi-value">{{ quantity_total }}</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">✓ Fulfilled</div>
+        <div class="kpi-value" style="color: var(--status-fulfilled);">{{ fulfilled_count | default(0) }}</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">⏳ Pending</div>
+        <div class="kpi-value" style="color: var(--status-pending);">{{ pending_count | default(0) }}</div>
+    </div>
+</section>
+
+<!-- Status Distribution -->
+<section class="card">
+    <h2>📈 Orders by Status</h2>
+    {% if status_rows %}
+    <ul class="bar-list">
+        {% for r in status_rows %}
+        <li>
+            <span class="bar-label">
+                {% if r.label == 'new' %}🆕
+                {% elif r.label == 'pending' %}⏳
+                {% elif r.label == 'fulfilled' %}✓
+                {% elif r.label == 'cancelled' %}✗
+                {% endif %}
+                {{ r.label | capitalize }}
+            </span>
+            <span class="bar-track"><span class="bar-fill" style="width: {{ r.pct }}%"></span></span>
+            <span class="bar-count">{{ r.count }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted">No data available.</p>
+    {% endif %}
+</section>
+
+<!-- Gift Distribution -->
+<section class="card">
+    <h2>🎁 Most Popular Gifts</h2>
+    {% if gift_rows %}
+    <ul class="bar-list">
+        {% for r in gift_rows %}
+        <li>
+            <span class="bar-label">{{ r.label }}</span>
+            <span class="bar-track"><span class="bar-fill" style="width: {{ r.pct }}%"></span></span>
+            <span class="bar-count">{{ r.count }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted">No data available.</p>
+    {% endif %}
+</section>
+
+<!-- Activity Timeline -->
+<section class="card">
+    <h2>📅 Activity (Last 14 days)</h2>
+    <ul class="bar-list">
+        {% for r in day_rows %}
+        <li>
+            <span class="bar-label">{{ r.label }}</span>
+            <span class="bar-track"><span class="bar-fill" style="width: {{ r.pct }}%"></span></span>
+            <span class="bar-count">{{ r.count }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

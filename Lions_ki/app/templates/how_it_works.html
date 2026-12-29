@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}How It Works - {{ ORG_NAME }}{% endblock %}
+{% block content %}
+<section class="section-page">
+    <img class="section-image" src="/static/christmas-tree-lights.jpg" alt="Christmas tree glowing with warm lights">
+    <div class="section-copy">
+        <h1>How It Works</h1>
+        <ol class="content-list steps-list">
+            <li><strong>Fill out the order form.</strong><span>Tell us where to send your selected gift.</span></li>
+            <li><strong>Get confirmation.</strong><span>We confirm that your request was received.</span></li>
+            <li><strong>Receive your gift.</strong><span>Delivery usually takes 5–10 business days.</span></li>
+        </ol>
+        <a href="/orders" class="cta-button">Place an Order</a>
+    </div>
+</section>
+{% endblock %}

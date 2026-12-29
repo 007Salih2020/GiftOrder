@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="800" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1200" height="800" fill="#2F4F4F"/>
+  
+  <!-- Decorative pattern -->
+  <circle cx="150" cy="150" r="100" fill="#FFD700" opacity="0.3"/>
+  <circle cx="1050" cy="150" r="100" fill="#DC143C" opacity="0.3"/>
+  <circle cx="150" cy="650" r="80" fill="#DC143C" opacity="0.2"/>
+  <circle cx="1050" cy="650" r="80" fill="#FFD700" opacity="0.2"/>
+  
+  <!-- Stars -->
+  <polygon points="600,100 620,150 640,100 620,80" fill="#DC143C"/>
+  <polygon points="300,266 315,286 330,266 315,246" fill="#DC143C"/>
+  <polygon points="900,533 915,553 930,533 915,513" fill="#DC143C"/>
+  
+  <!-- Ornaments -->
+  <circle cx="400" cy="400" r="60" fill="#FFD700" opacity="0.8"/>
+  <circle cx="400" cy="400" r="60" fill="none" stroke="#DC143C" stroke-width="3"/>
+  
+  <circle cx="800" cy="400" r="70" fill="#DC143C" opacity="0.8"/>
+  <circle cx="800" cy="400" r="70" fill="none" stroke="#FFD700" stroke-width="3"/>
+  
+  <!-- Text -->
+  <text x="600" y="266" font-size="48" font-weight="bold" fill="#DC143C" text-anchor="middle" font-family="Arial, sans-serif">
+    Decorated Tree
+  </text>
+  <text x="600" y="700" font-size="24" fill="#FFD700" text-anchor="middle" font-family="Arial, sans-serif" opacity="0.7">
+    Optimized for Web • Christmas Season
+  </text>
+</svg>

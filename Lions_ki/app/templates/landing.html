@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ ORG_NAME }} - Christmas Gift Program{% endblock %}
+{% block content %}
+<section class="home-hero">
+    <img class="home-hero-image" src="/static/christmas-fireplace.jpg" alt="A decorated Christmas fireplace and tree">
+    <div class="home-hero-content">
+        <h1>Pick Your Christmas Gift</h1>
+        <p>Order a thoughtful gift for someone you love.</p>
+        <a href="/orders" class="cta-button">Claim Your Gift</a>
+    </div>
+</section>
+
+<section class="home-message" aria-labelledby="home-message-title">
+    <p class="home-message-eyebrow">Kindness begins close to home</p>
+    <h2 id="home-message-title">Serving others is at the heart of Lions</h2>
+    <p>
+        Lions make a difference by helping people and strengthening communities.
+        This Christmas, let that same spirit of service reach the people closest
+        to you. Choose a thoughtful gift and make the season a little brighter
+        for someone you love.
+    </p>
+    <a href="/orders" class="home-message-link">Choose a Christmas gift <span aria-hidden="true">→</span></a>
+</section>
+{% endblock %}

@@ -1,0 +1,24 @@
+services:
+  app:
+    build: .
+    image: gift-order-app:latest
+    container_name: gift-order-app
+    env_file:
+      - .env
+    environment:
+      # Override DB url so the SQLite file lives on a named volume
+      DATABASE_URL: sqlite:////data/gift_orders.db
+    ports:
+      - "8003:8003"
+    volumes:
+      - gift_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8003/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  gift_data:

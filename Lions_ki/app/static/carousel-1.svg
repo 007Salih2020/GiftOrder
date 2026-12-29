@@ -1,0 +1,41 @@
+<svg viewBox="0 0 1200 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background gradient -->
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#d4a574;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8b6f47;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="400" fill="url(#grad1)"/>
+  
+  <!-- Lion face (simple geometric) -->
+  <circle cx="600" cy="180" r="80" fill="#d4a574" stroke="#8b6f47" stroke-width="2"/>
+  
+  <!-- Mane -->
+  <circle cx="520" cy="140" r="45" fill="#b8956e" stroke="#8b6f47" stroke-width="2"/>
+  <circle cx="680" cy="140" r="45" fill="#b8956e" stroke="#8b6f47" stroke-width="2"/>
+  <circle cx="520" cy="220" r="35" fill="#b8956e" stroke="#8b6f47" stroke-width="2"/>
+  <circle cx="680" cy="220" r="35" fill="#b8956e" stroke="#8b6f47" stroke-width="2"/>
+  <circle cx="600" cy="80" r="55" fill="#b8956e" stroke="#8b6f47" stroke-width="2"/>
+  
+  <!-- Eyes -->
+  <circle cx="570" cy="160" r="8" fill="#1a202c"/>
+  <circle cx="630" cy="160" r="8" fill="#1a202c"/>
+  <circle cx="575" cy="155" r="3" fill="#fff"/>
+  <circle cx="635" cy="155" r="3" fill="#fff"/>
+  
+  <!-- Nose -->
+  <ellipse cx="600" cy="190" rx="6" ry="8" fill="#5b4432"/>
+  
+  <!-- Mouth -->
+  <path d="M 600 190 Q 585 205 575 200" stroke="#5b4432" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 600 190 Q 615 205 625 200" stroke="#5b4432" stroke-width="2" fill="none" stroke-linecap="round"/>
+  
+  <!-- Text -->
+  <text x="600" y="320" font-size="36" font-weight="bold" text-anchor="middle" fill="#fff">
+    🦁 Gift Program
+  </text>
+  <text x="600" y="360" font-size="18" text-anchor="middle" fill="#fff" opacity="0.9">
+    Celebrate Together
+  </text>
+</svg>

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Available Gifts - {{ ORG_NAME }}{% endblock %}
+{% block content %}
+<section class="section-page">
+    <img class="section-image" src="/static/christmas-gingerbread.jpg" alt="Gingerbread cookies and hot chocolate at Christmas">
+    <div class="section-copy">
+        <h1>Available Gifts</h1>
+        <p>Select one of the gifts currently available:</p>
+        <ul class="gift-list">
+            {% for gift in gift_options %}<li>{{ gift }}</li>{% endfor %}
+        </ul>
+        <a href="/orders" class="cta-button">Order a Gift</a>
+    </div>
+</section>
+{% endblock %}

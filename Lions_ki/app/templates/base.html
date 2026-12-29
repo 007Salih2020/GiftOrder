@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>{% block title %}{{ ORG_NAME }} - {{ APP_NAME }}{% endblock %}</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="icon" type="image/png" href="{{ LOGO_URL }}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/">
+            <img class="brand-logo" src="{{ LOGO_URL }}" alt="{{ ORG_NAME }} logo">
+            <span class="brand-name">{{ ORG_NAME }}</span>
+        </a>
+        <nav class="nav">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/orders" class="nav-link">Order</a>
+            <a href="/how-it-works" class="nav-link">How It Works</a>
+            <a href="/why-our-program" class="nav-link">Why Our Program?</a>
+            <a href="/available-gifts" class="nav-link">Available Gifts</a>
+            <a href="/faq" class="nav-link">FAQ</a>
+            <a href="/contact" class="nav-link">Contact</a>
+            <a href="/admin/login" class="nav-link">Admin</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; {{ ORG_NAME }} - {{ APP_NAME }}</p>
+    </footer>
+
+</body>
+</html>

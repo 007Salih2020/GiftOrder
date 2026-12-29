@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}FAQ - {{ ORG_NAME }}{% endblock %}
+{% block content %}
+<section class="section-page">
+    <img class="section-image" src="/static/christmas-wreath.jpg" alt="Festive Christmas wreath on a red door">
+    <div class="section-copy">
+        <h1>Frequently Asked Questions</h1>
+        <div class="faq-list">
+            <details>
+                <summary>How long does delivery take?</summary>
+                <p>Most gifts arrive within 5–10 business days.</p>
+            </details>
+            <details>
+                <summary>Is my information safe?</summary>
+                <p>Yes. It is used only to process and deliver your gift order.</p>
+            </details>
+            <details>
+                <summary>Can I change my order?</summary>
+                <p>Contact the organizer as soon as possible and we will help.</p>
+            </details>
+        </div>
+    </div>
+</section>
+{% endblock %}

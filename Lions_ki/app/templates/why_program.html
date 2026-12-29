@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Why Our Program - {{ ORG_NAME }}{% endblock %}
+{% block content %}
+<section class="section-page">
+    <img class="section-image" src="/static/christmas-merry.jpg" alt="Elegant red and gold Christmas decorations">
+    <div class="section-copy">
+        <h1>Why Our Program?</h1>
+        <ul class="content-list">
+            <li><strong>Secure</strong><span>Your information is used only to process your order.</span></li>
+            <li><strong>Trusted</strong><span>{{ ORG_NAME }} coordinates every gift request.</span></li>
+            <li><strong>Simple</strong><span>A quick form is all it takes to get started.</span></li>
+        </ul>
+        <a href="/orders" class="cta-button">Choose Your Gift</a>
+    </div>
+</section>
+{% endblock %}

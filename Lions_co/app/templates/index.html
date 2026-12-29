@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel hero-panel">
+    <div>
+        <p class="eyebrow">Member Order Form</p>
+        <h2 class="section-title">Place a gift order</h2>
+        <p class="section-copy">
+            Complete the form below to place your order. We only use your information to process, ship,
+            and manage your request.
+        </p>
+    </div>
+    <div class="notice-card">
+        <h3>Privacy notice</h3>
+        <p>
+            Your name, contact details, and shipping address are used only for gift order fulfillment,
+            organizer communication, and order administration.
+        </p>
+        <p>Do not include sensitive health, payment, or identity information in the notes field.</p>
+    </div>
+</section>
+
+<section class="panel form-panel">
+    {% if errors %}
+    <div class="alert alert-error" role="alert">
+        <strong>Please correct the highlighted fields and try again.</strong>
+    </div>
+    {% endif %}
+
+    <form method="post" action="{{ request.url_for('submit_order') }}" class="gift-form" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <div class="honeypot-field" aria-hidden="true">
+            <label for="honeypot">Leave this field empty</label>
+            <input id="honeypot" name="honeypot" type="text" autocomplete="off" tabindex="-1">
+        </div>
+
+        <div class="form-grid">
+            <div class="field">
+                <label for="full_name">Full name</label>
+                <input id="full_name" name="full_name" type="text" maxlength="120" required value="{{ form_data.get('full_name', '') }}">
+                {% if errors.get('full_name') %}<p class="error-message">{{ errors.get('full_name') }}</p>{% endif %}
+            </div>
+
+            <div class="field">
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" maxlength="254" required value="{{ form_data.get('email', '') }}">
+                {% if errors.get('email') %}<p class="error-message">{{ errors.get('email') }}</p>{% endif %}
+            </div>
+
+            <div class="field">
+                <label for="phone">Phone number</label>
+                <input id="phone" name="phone" type="text" maxlength="30" value="{{ form_data.get('phone', '') }}">
+                {% if errors.get('phone') %}<p class="error-message">{{ errors.get('phone') }}</p>{% endif %}
+            </div>
+
+            <div class="field">
+                <label for="gift_choice">Gift choice</label>
+                <select id="gift_choice" name="gift_choice" required>
+                    <option value="">Select a gift</option>
+                    {% for option in gift_options %}
+                    <option value="{{ option }}" {% if form_data.get('gift_choice') == option %}selected{% endif %}>{{ option }}</option>
+                    {% endfor %}
+                </select>
+                {% if errors.get('gift_choice') %}<p class="error-message">{{ errors.get('gift_choice') }}</p>{% endif %}
+            </div>
+
+            <div class="field">
+                <label for="quantity">Quantity</label>
+                <input id="quantity" name="quantity" type="number" min="1" max="10" required value="{{ form_data.get('quantity', '1') }}">
+                {% if errors.get('quantity') %}<p class="error-message">{{ errors.get('quantity') }}</p>{% endif %}
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="shipping_address">Shipping address</label>
+            <textarea id="shipping_address" name="shipping_address" rows="4" maxlength="500" required>{{ form_data.get('shipping_address', '') }}</textarea>
+            {% if errors.get('shipping_address') %}<p class="error-message">{{ errors.get('shipping_address') }}</p>{% endif %}
+        </div>
+
+        <div class="field">
+            <label for="notes">Notes</label>
+            <textarea id="notes" name="notes" rows="4" maxlength="300">{{ form_data.get('notes', '') }}</textarea>
+            {% if errors.get('notes') %}<p class="error-message">{{ errors.get('notes') }}</p>{% endif %}
+        </div>
+
+        <div class="checkbox-row">
+            <input id="consent_given" name="consent_given" type="checkbox" value="true" {% if form_data.get('consent_given') %}checked{% endif %}>
+            <label for="consent_given">
+                I consent to {{ org_name }} storing and using my submitted information to process this gift order.
+            </label>
+        </div>
+        {% if errors.get('consent_given') %}<p class="error-message">{{ errors.get('consent_given') }}</p>{% endif %}
+
+        <div class="form-actions">
+            <button type="submit" class="button button-primary">Submit order</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

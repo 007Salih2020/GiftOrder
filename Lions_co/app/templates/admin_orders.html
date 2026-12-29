@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel admin-panel">
+    <div class="header-row">
+        <div>
+            <p class="eyebrow">Admin Dashboard</p>
+            <h2 class="section-title">Submitted gift orders</h2>
+            <p class="section-copy">Full order details are visible only to authenticated organizers.</p>
+        </div>
+        <div class="header-actions">
+            <a href="{{ request.url_for('admin_export_orders') }}" class="button button-secondary">Export CSV</a>
+            <form method="post" action="{{ request.url_for('admin_logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button type="submit" class="button button-quiet">Log out</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table class="orders-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Member</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Gift</th>
+                    <th>Qty</th>
+                    <th>Shipping Address</th>
+                    <th>Notes</th>
+                    <th>Consent</th>
+                    <th>Status</th>
+                    <th>Submitted</th>
+                    <th>Email Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>#{{ order.id }}</td>
+                    <td>{{ order.full_name }}</td>
+                    <td>{{ order.email }}</td>
+                    <td>{{ order.phone or 'Not provided' }}</td>
+                    <td>{{ order.gift_choice }}</td>
+                    <td>{{ order.quantity }}</td>
+                    <td class="prewrap">{{ order.shipping_address }}</td>
+                    <td class="prewrap">{{ order.notes or 'No notes' }}</td>
+                    <td>{{ 'Yes' if order.consent_given else 'No' }}</td>
+                    <td>
+                        <form method="post" action="{{ request.url_for('admin_update_order_status', order_id=order.id) }}" class="status-form">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                            <select name="status" aria-label="Update order {{ order.id }} status">
+                                {% for status_option in statuses %}
+                                <option value="{{ status_option }}" {% if status_option == order.status %}selected{% endif %}>
+                                    {{ status_option }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                            <button type="submit" class="button button-small">Save</button>
+                        </form>
+                    </td>
+                    <td>{{ order.created_at.strftime('%Y-%m-%d %H:%M UTC') }}</td>
+                    <td><span class="status-pill">{{ order.email_notification_status }}</span></td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="12" class="empty-state">No orders have been submitted yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

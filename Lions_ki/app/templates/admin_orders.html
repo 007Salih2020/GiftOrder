@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}{{ ORG_NAME }} - Admin orders{% endblock %}
+{% block content %}
+<section class="admin-toolbar">
+    <h1>📋 Order Management</h1>
+    <div class="toolbar-actions">
+        <a class="btn-secondary" href="/admin/reports">📊 Reports</a>
+        <a class="btn-secondary" href="/admin/orders.csv">📥 Export CSV</a>
+        <form method="POST" action="/admin/logout" class="inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit" class="btn-secondary">Log out</button>
+        </form>
+    </div>
+</section>
+
+{% if orders|length == 0 %}
+<section class="card">
+    <div style="text-align: center; padding: 40px 0;">
+        <p style="font-size: 48px; margin-bottom: 16px;">📭</p>
+        <h3>No orders yet</h3>
+        <p class="muted">Orders will appear here as members place their gift requests.</p>
+    </div>
+</section>
+{% else %}
+<section class="card">
+    <div style="margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
+        <p class="muted">Total orders: <strong>{{ orders|length }}</strong></p>
+    </div>
+</section>
+
+<section class="table-wrap">
+    <table class="orders-table">
+        <thead>
+            <tr>
+                <th>Order</th>
+                <th>Member</th>
+                <th>Email</th>
+                <th>Gift</th>
+                <th>Qty</th>
+                <th>Address</th>
+                <th>Notify</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for o in orders %}
+            <tr>
+                <td><strong>#{{ o.id }}</strong><br><small class="muted">{{ o.created_at.strftime('%Y-%m-%d %H:%M') }}</small></td>
+                <td>{{ o.full_name }}<br><small class="muted">{{ o.phone or '—' }}</small></td>
+                <td><a href="mailto:{{ o.email }}">{{ o.email }}</a></td>
+                <td>{{ o.gift_choice }}</td>
+                <td style="text-align: center; font-weight: 600;">{{ o.quantity }}</td>
+                <td class="cell-wrap">{{ o.shipping_address }}</td>
+                <td>
+                    <span class="status" style="background: {% if o.email_notification_status == 'sent' %}var(--success-text){% elif o.email_notification_status == 'failed' %}var(--error-text){% else %}var(--muted){% endif %};">
+                        {% if o.email_notification_status == 'sent' %}✓ Sent{% elif o.email_notification_status == 'failed' %}✗ Failed{% else %}⏳ Pending{% endif %}
+                    </span>
+                </td>
+                <td>
+                    <span class="status status-{{ o.status }}">
+                        {% if o.status == 'new' %}🆕 New
+                        {% elif o.status == 'pending' %}⏳ Pending
+                        {% elif o.status == 'fulfilled' %}✓ Done
+                        {% else %}✗ Cancelled
+                        {% endif %}
+                    </span>
+                </td>
+                <td>
+                    <form method="POST" action="/admin/orders/{{ o.id }}/status" class="status-form">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <select name="new_status" class="status-select">
+                            {% for s in statuses %}
+                            <option value="{{ s }}" {% if s == o.status %}selected{% endif %}>{{ s }}</option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit" class="btn-secondary" style="padding: 6px 12px; font-size: 13px;">Update</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endif %}
+{% endblock %}

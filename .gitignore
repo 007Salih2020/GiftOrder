@@ -1,0 +1,30 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Python environments and generated files
+.venv/
+.venv.broken.*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Local data and runtime files
+*.db
+*.sqlite
+*.sqlite3
+logs/
+*.log
+.run/
+
+# Operating system files
+.DS_Store
+Thumbs.db

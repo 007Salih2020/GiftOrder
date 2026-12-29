@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ ORG_NAME }} - Order confirmed{% endblock %}
+{% block content %}
+<section class="card success-card">
+    <h1>✓ Thank you!</h1>
+    <p>Your gift order has been received and confirmed. The {{ ORG_NAME }} organizer has been notified and will process your request shortly.</p>
+
+    {% if order %}
+    <dl class="summary">
+        <dt>Order ID</dt>
+        <dd>#{{ order.id }}</dd>
+        <dt>Gift Selected</dt>
+        <dd>{{ order.gift_choice }}</dd>
+        <dt>Quantity</dt>
+        <dd>{{ order.quantity }}</dd>
+        <dt>Submission Time (UTC)</dt>
+        <dd>{{ order.created_at }}</dd>
+    </dl>
+    {% else %}
+    <p class="muted">Your submission has been recorded in our system.</p>
+    {% endif %}
+
+    <div style="margin-top: 32px;">
+        <a class="btn-primary" href="/" style="display: inline-block; margin-bottom: 12px;">← Place another order</a>
+        <p class="muted" style="font-size: 13px;">Questions? Contact the {{ ORG_NAME }} organizer for more information.</p>
+    </div>
+</section>
+{% endblock %}

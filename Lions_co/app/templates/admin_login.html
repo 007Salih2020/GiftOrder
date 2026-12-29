@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel auth-panel">
+    <p class="eyebrow">Organizer Access</p>
+    <h2 class="section-title">Admin sign in</h2>
+    <p class="section-copy">Use the configured administrator credentials to access submitted orders.</p>
+
+    {% if error_message %}
+    <div class="alert alert-error" role="alert">{{ error_message }}</div>
+    {% endif %}
+
+    <form method="post" action="{{ request.url_for('admin_login_submit') }}" class="auth-form" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <div class="field">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" maxlength="120" required value="{{ username }}">
+        </div>
+
+        <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" maxlength="255" required>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="button button-primary">Sign in</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Contact - {{ ORG_NAME }}{% endblock %}
+{% block content %}
+<section class="contact-page card">
+    <h1>Contact</h1>
+    <p>Need help with your Christmas gift order? Contact the {{ ORG_NAME }} organizer.</p>
+    <a class="cta-button" href="mailto:{{ organizer_email }}">Email the Organizer</a>
+</section>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ ORG_NAME }} - Admin login{% endblock %}
+{% block content %}
+<section class="card login-card">
+    <div style="text-align: center; margin-bottom: 32px;">
+        <h1>🔐 Admin Access</h1>
+        <p class="muted">Secure login for {{ ORG_NAME }} organizers</p>
+    </div>
+
+    {% if error %}
+    <div class="error-card" role="alert" style="margin-bottom: 20px;">
+        <h3>⚠️ Authentication Failed</h3>
+        <p>{{ error }}</p>
+    </div>
+    {% endif %}
+
+    <form method="POST" action="/admin/login" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <div class="field">
+            <label for="username">👤 Username</label>
+            <input type="text" id="username" name="username" required autocomplete="username" placeholder="Enter your username">
+        </div>
+
+        <div class="field">
+            <label for="password">🔑 Password</label>
+            <input type="password" id="password" name="password" required autocomplete="current-password" placeholder="Enter your password">
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%;">Sign in →</button>
+    </form>
+
+    <p class="muted" style="text-align: center; margin-top: 24px; font-size: 13px;">
+        All connections are encrypted and secure. Your credentials are protected.
+    </p>
+</section>
+{% endblock %}

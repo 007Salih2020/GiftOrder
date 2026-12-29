@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel confirmation-panel">
+    <p class="eyebrow">Submission Received</p>
+    <h2 class="section-title">Thank you for your order</h2>
+
+    {% if generic_response %}
+    <p class="section-copy">
+        Your request has been received. If the submission is valid, an organizer will process it shortly.
+    </p>
+    <div class="summary-card">
+        <dl class="summary-list">
+            <div>
+                <dt>Reference</dt>
+                <dd>{{ order_reference }}</dd>
+            </div>
+        </dl>
+    </div>
+    {% else %}
+    <p class="section-copy">
+        Your order has been recorded. Keep the reference below if you need to contact an organizer.
+    </p>
+    <div class="summary-card">
+        <dl class="summary-list">
+            <div>
+                <dt>Order ID</dt>
+                <dd>#{{ order_reference }}</dd>
+            </div>
+            <div>
+                <dt>Gift selected</dt>
+                <dd>{{ gift_choice }}</dd>
+            </div>
+            <div>
+                <dt>Quantity</dt>
+                <dd>{{ quantity }}</dd>
+            </div>
+            <div>
+                <dt>Submitted</dt>
+                <dd>{{ created_at.strftime('%Y-%m-%d %H:%M UTC') if created_at else 'Recorded' }}</dd>
+            </div>
+        </dl>
+    </div>
+    <p class="muted-copy">
+        For privacy, this page does not display your email address, phone number, or shipping address.
+    </p>
+    {% endif %}
+
+    <div class="form-actions">
+        <a href="{{ request.url_for('homepage') }}" class="button button-secondary">Place another order</a>
+    </div>
+</section>
+{% endblock %}

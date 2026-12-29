@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+{% block title %}{{ ORG_NAME }} - Place a gift order{% endblock %}
+{% block content %}
+<section class="order-image-container">
+    <img class="section-image order-image" src="/static/christmas-decorated-tree.jpg" alt="Decorated Christmas tree in a festive hallway">
+</section>
+
+<section class="order-heading">
+    <div>
+        <h1>🎄 Place Your Gift Order</h1>
+        <p class="lead">Make your loved ones happy this Christmas with a special gift from {{ ORG_NAME }}.</p>
+        <p class="subtext">✓ Secure • ✓ Fast • ✓ Simple</p>
+    </div>
+</section>
+
+<section class="card">
+    <h2>📋 Privacy Notice</h2>
+    <p class="muted">
+        We collect the information below only to process and ship your gift order.
+        Your details are visible only to the {{ ORG_NAME }} organizer and are not
+        shared with third parties. You can request deletion at any time by contacting
+        the organizer.
+    </p>
+</section>
+
+{% if errors %}
+<section class="card error-card" role="alert" aria-live="polite">
+    <h3>⚠️ Please Fix These Errors:</h3>
+    <ul>
+        {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+<section class="card">
+    <form method="POST" action="/orders" novalidate id="orderForm">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <!-- Honeypot: must remain empty -->
+        <div class="hp" aria-hidden="true">
+            <label for="website">Website</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="field">
+            <label for="full_name">Full name <span class="req">*</span></label>
+            <input type="text" id="full_name" name="full_name" required minlength="2" maxlength="120"
+                value="{{ form_data.full_name|default('') }}" 
+                aria-describedby="full_name_help"
+                oninput="validateField(this)">
+            <small id="full_name_help" class="field-help muted">Enter at least 2 characters</small>
+        </div>
+
+        <div class="field">
+            <label for="email">Email <span class="req">*</span></label>
+            <input type="email" id="email" name="email" required maxlength="254"
+                value="{{ form_data.email|default('') }}"
+                aria-describedby="email_help"
+                oninput="validateField(this)">
+            <small id="email_help" class="field-help muted">e.g., name@example.com</small>
+        </div>
+
+        <div class="field">
+            <label for="phone">📞 Phone (optional)</label>
+            <input type="tel" id="phone" name="phone" maxlength="30"
+                value="{{ form_data.phone|default('') }}"
+                placeholder="(123) 456-7890">
+        </div>
+
+        <div class="field">
+            <label for="gift_choice">🎁 Gift <span class="req">*</span></label>
+            <select id="gift_choice" name="gift_choice" required
+                aria-describedby="gift_help"
+                oninput="validateField(this)">
+                <option value="" disabled {% if not form_data.gift_choice %}selected{% endif %}>-- choose a gift --</option>
+                {% for g in gift_options %}
+                <option value="{{ g }}" {% if form_data.gift_choice == g %}selected{% endif %}>{{ g }}</option>
+                {% endfor %}
+            </select>
+            <small id="gift_help" class="field-help muted">Required field</small>
+        </div>
+
+        <div class="field">
+            <label for="quantity">📦 Quantity <span class="req">*</span></label>
+            <input type="number" id="quantity" name="quantity" min="1" max="10" required
+                value="{{ form_data.quantity|default(1) }}"
+                aria-describedby="quantity_help"
+                oninput="validateField(this)">
+            <small id="quantity_help" class="field-help muted">Between 1 and 10 items</small>
+        </div>
+
+        <div class="field">
+            <label for="shipping_address">📮 Shipping Address <span class="req">*</span></label>
+            <textarea id="shipping_address" name="shipping_address" rows="3" required minlength="10" maxlength="500"
+                aria-describedby="address_help"
+                oninput="validateField(this)">{{ form_data.shipping_address|default('') }}</textarea>
+            <small id="address_help" class="field-help muted">At least 10 characters</small>
+        </div>
+
+        <div class="field">
+            <label for="notes">💬 Notes (optional)</label>
+            <textarea id="notes" name="notes" rows="2" maxlength="300"
+                placeholder="Special instructions or requests..."
+                oninput="updateCharCount(this)">{{ form_data.notes|default('') }}</textarea>
+            <small class="field-help muted"><span id="charCount">0</span>/300 characters</small>
+        </div>
+
+        <div class="field check">
+            <input type="checkbox" id="consent_given" name="consent_given" value="on" required
+                aria-describedby="consent_help"
+                onchange="validateField(this)">
+            <label for="consent_given">
+                I consent to {{ ORG_NAME }} processing my information for the purpose of this gift order.
+                <span class="req">*</span>
+            </label>
+            <small id="consent_help" class="field-help muted" style="display: block; margin-top: 6px;">You must agree to proceed</small>
+        </div>
+
+        <button type="submit" class="btn-primary" id="submitBtn">✓ Submit Order</button>
+        <div id="formStatus" class="field-status" style="display: none; margin-top: 12px; padding: 12px; border-radius: 8px; text-align: center;"></div>
+    </form>
+</section>
+
+<script>
+    const form = document.getElementById('orderForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const formStatus = document.getElementById('formStatus');
+
+    function validateField(field) {
+        let isValid = true;
+        let message = '';
+
+        if (field.type === 'text') {
+            if (field.value.trim().length < 2) {
+                isValid = false;
+                message = 'At least 2 characters required';
+            }
+        } else if (field.type === 'email') {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(field.value)) {
+                isValid = false;
+                message = 'Invalid email address';
+            }
+        } else if (field.type === 'number') {
+            const val = parseInt(field.value);
+            if (isNaN(val) || val < 1 || val > 10) {
+                isValid = false;
+                message = 'Must be between 1 and 10';
+            }
+        } else if (field.tagName === 'TEXTAREA' && field.id === 'shipping_address') {
+            if (field.value.trim().length < 10) {
+                isValid = false;
+                message = 'At least 10 characters required';
+            }
+        } else if (field.tagName === 'SELECT') {
+            if (!field.value) {
+                isValid = false;
+                message = 'Please select an option';
+            }
+        } else if (field.type === 'checkbox') {
+            if (!field.checked) {
+                isValid = false;
+                message = 'You must agree to proceed';
+            }
+        }
+
+        // Visual feedback
+        if (field.tagName === 'SELECT' || field.tagName === 'TEXTAREA' || field.type === 'text' || field.type === 'email' || field.type === 'number') {
+            if (isValid && field.value) {
+                field.style.borderColor = '#10b981';
+                field.style.boxShadow = '0 0 0 3px rgba(16, 185, 129, 0.1)';
+            } else if (!isValid && field.value) {
+                field.style.borderColor = '#b91c1c';
+                field.style.boxShadow = '0 0 0 3px rgba(185, 28, 28, 0.1)';
+            } else {
+                field.style.borderColor = '';
+                field.style.boxShadow = '';
+            }
+        }
+
+        return isValid;
+    }
+
+    function updateCharCount(field) {
+        document.getElementById('charCount').textContent = field.value.length;
+    }
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const fields = form.querySelectorAll('input[required], select[required], textarea[required]');
+        let allValid = true;
+
+        fields.forEach(field => {
+            if (!validateField(field)) {
+                allValid = false;
+            }
+        });
+
+        if (allValid) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = '⏳ Submitting...';
+            formStatus.style.display = 'block';
+            formStatus.className = 'field-status';
+            formStatus.textContent = 'Processing your order...';
+            formStatus.style.background = '#dbeafe';
+            formStatus.style.color = '#1e40af';
+            
+            form.submit();
+        } else {
+            formStatus.style.display = 'block';
+            formStatus.className = 'field-status error';
+            formStatus.textContent = '⚠️ Please fix the highlighted errors before submitting.';
+            formStatus.style.background = '#fee2e2';
+            formStatus.style.color = '#b91c1c';
+            formStatus.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    });
+
+    // Real-time validation as user types
+    form.addEventListener('input', function(e) {
+        if (e.target.tagName !== 'TEXTAREA' || e.target.id === 'shipping_address') {
+            validateField(e.target);
+        }
+    });
+
+    // Initialize char count for notes field
+    updateCharCount(document.getElementById('notes'));
+</script>
+{% endblock %}
