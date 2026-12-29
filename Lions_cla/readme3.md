@@ -1,5 +1,5 @@
 # # # Innovation-Control
-az login --tenant e2e605ca-a105-4b19-bcb9-5b1ca2d5ce71
+az login --tenant 
 
 
 az acr login --name xxx
@@ -42,10 +42,10 @@ az appservice plan create \
 # create webapp under Innovation-Control subscription
   
  az webapp create \
-  --name control-tower \
-  --resource-group rg-control-tower \
+  --name  \
+  --resource-group  \
   --plan control-tower-app-plan \
-  --deployment-container-image-name controltowercr.azurecr.io/control-tower:v1 
+  --deployment-container-image-name 
 
 # configure webapp under Innovation-Control subscription
 az webapp config appsettings set \
@@ -53,8 +53,8 @@ az webapp config appsettings set \
   --resource-group rg-control-tower  \
   --settings \
     AZURE_OPENAI_KEY=YOUR_AZURE_AI_SERVICES_KEY \
-    AZURE_OPENAI_ENDPOINT=https://ai-sal-test.cognitiveservices.azure.com/ \
-    AZURE_OPENAI_DEPLOYMENT=ai-sal-test-gpt-5 \
+    AZURE_OPENAI_ENDPOINT= \
+    AZURE_OPENAI_DEPLOYMENT= \
     AZURE_OPENAI_API_VERSION=2025-01-01-preview \
     MODEL_PROVIDER=azure \
     
